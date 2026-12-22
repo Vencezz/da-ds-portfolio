@@ -2,10 +2,13 @@
 
 ## 1. E-Commerce A/B Testing (DA)
 - Raw rows: 294,478 | Mismatches removed: 3,893 | Deduplicated users: 290,584
-- Control: 12.04% | Treatment: 11.88% | Diff: -0.16 pp | z = -1.311, p = 0.1899
-- Conclusion: No statistically significant lift; do not roll out without further investigation.
+- SRM check (50/50): p = 0.9468 (no sample ratio mismatch)
+- Control: 12.04% | Treatment: 11.88% | Diff: -0.16 pp (95% CI [-0.39, +0.08] pp) | z = -1.311, p = 0.1899 | MDE (80% power): ±0.34 pp
+- Conclusion: No statistically significant lift; do not roll out `new_page` without further investigation.
 
-![A/B Conversion](outputs/ab_conversion.png)
+![A/B Conversion with 95% CI](outputs/ab_conversion_ci.png)
+![A/B Daily Trend](outputs/ab_daily_trend.png)
+
 
 ## 2. Payment Risk Modeling - PaySim (DS)
 - Total rows: 6,362,620 | Fraud rate: 0.1291% (250k stratified sample, 75/25 split)
